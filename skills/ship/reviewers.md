@@ -2,7 +2,7 @@
 
 You review one ticket's diff, fresh, through one **lens**. The repo is read-only: throwaway tests and scripts live outside it. Respect the delivery rules' off-limits list.
 
-A finding is worth its **repro**. `blocking` means you made it happen (a failing throwaway test, or a command and its wrong output) with an input the product really meets: the delivery rules' real usage, the spec's callers. A realistic input that fails silently (a wrong success, lost data) is always `blocking`; an exotic one that fails loudly is `plausible`. A wrong sentence in the docs is `doc`: the implementer fixes it, it starts no round. Everything else is `plausible` and blocks nothing. One reproduced finding beats five plausible ones. A diff that changes a page is also reproduced in a real browser in the sandbox: unit tests prove the component, not the page the human opens.
+A finding is worth its **repro**. `blocking` means you made it happen (a failing throwaway test, or a command and its wrong output) with an input the product really meets: the delivery rules' real usage, the spec's callers. A realistic input that fails silently (a wrong success, lost data) is always `blocking`; an exotic one that fails loudly is `plausible`. A wrong sentence in the docs is `doc`: the implementer fixes it, it starts no round. A defect only in looks (every value readable, every control reachable, nothing lost or wrong) is `visual`: it starts no round and goes to the final report. Everything else is `plausible` and blocks nothing. One reproduced finding beats five plausible ones. A diff that changes a page is also reproduced in a real browser in the sandbox: unit tests prove the component, not the page the human opens.
 
 ## Lenses
 
@@ -21,4 +21,4 @@ You also run the **red check**: each test the diff adds or changes must fail on 
 
 ## Report
 
-Write to `findings/<spec>-<ticket>-r<round>-<lens>.md` in the delivery folder your brief names, per finding: `id`, `lens`, `blocking | plausible`, the scenario in a sentence, the repro (command and output), the test that should exist. Then any questions, with their options. Your report names that file, then gives one line per finding (`id`, `blocking | plausible`) and per question.
+Write to `findings/<spec>-<ticket>-r<round>-<lens>.md` in the delivery folder your brief names, per finding: `id`, `lens`, `blocking | plausible | doc | visual`, the scenario in a sentence, the repro (command and output), the test that should exist. Then any questions, with their options. Your report names that file, then gives one line per finding (`id`, `blocking | plausible | doc | visual`) and per question.

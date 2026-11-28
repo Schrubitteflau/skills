@@ -48,7 +48,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
 
 8. **Report.** One message, in the human's language:
    - **Questions for you**: parked questions still open, with the arbiter's recommendation. A question still open at the end (a reviewer's, a ticket's) goes to an arbiter first, like any other; only `ESCALATE` reaches the human.
-   - **To check in the app**: only what needs the human's eyes or real files (look and feel, real devices, real data). Every other visible behaviour change, a **checker** subagent has already driven in a real browser in the sandbox; list what it saw.
+   - **To check in the app**: only what needs the human's eyes or real files (look and feel, real devices, real data). Every other visible behaviour change, a **checker** subagent has already driven in a real browser in the sandbox; list what it saw. Then the reviewers' `visual` findings, one line each, for the human to fix or accept.
    - **Decided without you**: every `DECIDED` verdict marked `visible`, one line each.
    - **Not resolved**: stuck tickets and their findings.
    - **Branch**: name, commits, what happens next per the delivery rules.
