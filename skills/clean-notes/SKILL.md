@@ -14,7 +14,7 @@ The input is what the human named after the command: markdown notes, with their 
 
 2. **Ask.** One grouped round of numbered questions, each with your recommendation, worded so "yes" accepts it. It covers what changes the structure or removes something: layout and names (see Layout), each move of a misplaced passage or image, each image whose class is not clear-cut (file name, one line on what it shows, your recommendation), links to sessions to come (ask for the programme so the paths are right). Corrections need no question; when nothing qualifies, skip the round. Done when the human has answered every question; their answers override this skill.
 
-3. **Edit.** Apply Writing, Images and Layout to every note. Done when every line has been through Writing and every image is handled per its class.
+3. **Edit**, as the copy editor. Apply Writing, Images and Layout to every note. Done when every line has been through Writing and every image is handled per its class.
 
 4. **Check.** Test on disk that every relative link and image path resolves, that every kept image sits in `screenshots/` under its new name, and that no other image is left. Links to sessions to come are expected to be broken: list them. Done when every path was tested.
 
@@ -23,13 +23,15 @@ The input is what the human named after the command: markdown notes, with their 
    - every move and every interpretation you made, so the human checks them first;
    - the **passages not understood** (see Writing): each quoted with its location, your best guess marked as a guess.
 
-   Done when the human can review every change without a diff.
+   Done when every move, every interpretation and every passage not understood is in the report.
 
 ## Writing
 
+The copy editor fixes the form and keeps the substance.
+
 - **Keep everything**: every point, every aside ("not sure I got this one"), the human's sorting and order. A copy-paste artifact (a word or heading pasted twice in a row) is the one removal, and it is reported.
 - **Keep the note style**: lists and short sentences. Fix spelling, accents, capitals, punctuation and grammar; spell out texting abbreviations, and turn `=>` into a plain arrow.
-- **Fix a slip when the intent is certain** from the notes or the slides: a garbled word, a reversed markdown link, a misheard acronym. When the intent is not certain, leave the text as written and add it to the passages not understood. You restore what was meant, never check whether it is true: figures, claims and links stay as noted.
+- **Fix a slip when the intent is certain** from the notes or the slides: a garbled word, a reversed markdown link, a misheard acronym. When the intent is not certain, leave the text as written and add it to the passages not understood. You restore what was meant: figures, claims and links stay as noted.
 - **Quote audience questions verbatim**: copied from a chat, they are other people's words. The answers the human noted are edited like the rest.
 - **Word people neutrally** wherever the notes don't settle a pronoun or a gendered agreement: a first name says nothing about gender.
 - **Format an event description** copied from the event page without rewording it.
