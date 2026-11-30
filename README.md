@@ -9,6 +9,7 @@ Personal Claude Code skills, installable with [`npx skills`](https://github.com/
 | `ship` | Ships a spec's tickets on an integration branch: each ticket implemented, reviewed until clean, then merged. |
 | `setup-ship` | Prepares a repo for the other two, or checks that it still is: delivery rules up to date and true, no spec, journal or skill committed. |
 | `ask-ship` | Tells you where a delivery stands in the flow and which skill comes next. |
+| `clean-notes` | Cleans up raw notes from a webinar, video or meeting: fixes the writing, turns text-only slides into text, files the images worth keeping. Not part of the flow. |
 
 ## Why these skills
 
@@ -111,6 +112,16 @@ Skill files: `SKILL.md` (the four steps), `checks.md` (the checks), `delivery-te
 Run it any time, with or without the spec's issue number. It checks the artifact each step leaves (delivery rules, spec, journal, sub-issues, integration branch), names the first one missing and the command that writes it, and runs nothing. Outside what `/ship` is for, it sends you to `/ask-matt`.
 
 Skill file: `SKILL.md`, which holds the flow as a table of steps and the artifact each leaves.
+
+### `clean-notes`
+
+Not part of the flow. Run it on notes taken live, with the files or folder to clean: `/clean-notes notes/`. The notes keep their content, order and language; the agent acts as a copy editor, not an author.
+
+- Slides that are mostly text are transcribed into the note and their images go to the trash, so the notes stay light and searchable. Images whose visual matters are kept, renamed after their content, given an alt text, and moved to a `screenshots/` folder beside the note.
+- It asks one grouped round of questions before editing, only about what changes the structure or removes something.
+- It checks no facts and runs no research: passages it cannot make sense of are listed in its report, for you to look into.
+
+Skill file: `SKILL.md`.
 
 ## What they expect from a project
 
