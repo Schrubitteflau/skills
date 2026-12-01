@@ -118,7 +118,8 @@ Skill file: `SKILL.md`, which holds the flow as a table of steps and the artifac
 Not part of the flow. Run it on notes taken live, with the files or folder to clean: `/clean-notes notes/`. The notes keep their content, order and language; the agent acts as a copy editor, not an author.
 
 - Slides that are mostly text are transcribed into the note and their images go to the trash, so the notes stay light and searchable. Images whose visual matters are kept, renamed after their content, given an alt text, and moved to a `screenshots/` folder beside the note.
-- It asks one grouped round of questions before editing, only about what changes the structure or removes something.
+- What your notes repeat from a slide is said once, in the slide: a note keeps only what it adds. Every cut is listed in the report.
+- It asks one grouped round of questions before editing, only about what changes the structure.
 - It checks no facts and runs no research: passages it cannot make sense of are listed in its report, for you to look into.
 
 Skill file: `SKILL.md`.

@@ -21,14 +21,15 @@ The input is what the human named after the command: markdown notes, with their 
 5. **Report**, in the human's language:
    - the layout, and the image counts: transcribed, kept (with paths), duplicates; the links to sessions to come;
    - every move and every slip you fixed, so the human checks them first;
-   - every copy-paste artifact removed, quoted with its location;
+   - every removal, quoted with its location: each copy-paste artifact, and each note cut or trimmed under Say it once, with the block that holds it;
    - the **passages not understood** (see Writing): each quoted with its location, your best guess marked as a guess.
 
    Done when every move, every slip fixed, every removal and every passage not understood is in the report.
 
 ## Writing
 
-- **Keep everything**: every point, every aside ("not sure I got this one"), the human's sorting. A copy-paste artifact (a word or heading pasted twice in a row) is the one removal, and it is reported.
+- **Keep everything**: every point, every aside ("not sure I got this one"), the human's sorting. The two removals are a copy-paste artifact (a word or heading pasted twice in a row) and what Say it once cuts; both are reported.
+- **Say it once**: the human notes without checking what the slide already says. A note whose every fact is in a transcribed block (see Images) goes. A note that adds something (a detail, an example, a figure, the speaker's emphasis or opinion, an aside) keeps only what it adds, in the human's words. When it is unclear whether a note adds something, it stays whole.
 - **Keep the note style**: lists and short sentences. Fix spelling, accents, capitals, punctuation and grammar; spell out texting abbreviations, and turn `=>` into a plain arrow.
 - **Fix a slip when the intent is certain** from the notes or the slides: a garbled word, a reversed markdown link, a misheard acronym. When the intent is not certain, leave the text as written and add it to the passages not understood. You restore what was meant: figures, claims and links stay as noted.
 - **Quote audience questions verbatim**: copied from a chat, they are other people's words. The answers the human noted are edited like the rest.
