@@ -48,7 +48,7 @@ Every image gets one class:
 
 An uncertain image is a Keep until the human answers in step 2.
 
-Rename and move with `mv`; every removal goes through `gio trash <path>`, so the human can restore it.
+Rename and move with `git mv` when the notes sit in a git repository, so git records each note's and image's new path as a rename and the diff compares the cleaned note against its original; `mv` elsewhere. Every removal goes through `gio trash <path>`, so the human can restore it.
 
 ## Layout
 
