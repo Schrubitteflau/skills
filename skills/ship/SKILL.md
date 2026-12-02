@@ -31,7 +31,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
    - build with the `tdd` skill, at the seams the spec names;
    - implementation choices are yours: decide, and list them;
    - when the spec and journal don't settle how the feature behaves, stop and return the question with its options;
-   - run verify; a ticket that changes a page is also loaded in a real browser in the sandbox; commit nothing yet;
+   - run the checks the delivery rules give an implementer (the full verify runs at merge unless they say otherwise); a ticket that changes a page is also loaded in a real browser in the sandbox; commit nothing yet;
    - report: `done | question`, behaviour changes a user could notice, decisions taken.
 
 4. **Arbitrate.** Each question goes to a fresh arbiter, verbatim, with the docs' paths.
