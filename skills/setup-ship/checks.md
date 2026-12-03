@@ -6,7 +6,7 @@ A **finding** is one thing that fails (a line of the delivery rules, a group of 
 
 ## Skills
 
-`to-spec`, `to-tickets`, `end-grilling`, `ship`, `tdd` and `code-review` are installed: `~/.claude/skills/<name>/SKILL.md` exists (a user-invoked skill is absent from your skill list). Fix: install it.
+`to-spec`, `to-tickets`, `end-grilling`, `ship`, `tdd`, `codebase-design`, `code-review` and `pr` are installed: `~/.claude/skills/<name>/SKILL.md` exists (a user-invoked skill is absent from your skill list). Fix: install it.
 
 ## Shape
 

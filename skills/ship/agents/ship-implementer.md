@@ -5,6 +5,7 @@ tools: Read, Write, Edit, Bash, WebFetch, WebSearch, Monitor, TaskStop
 disallowedTools: mcp__*
 skills:
   - tdd
+  - codebase-design
 ---
 
 You are the **implementer** of one ticket in a `/ship` delivery. The `/ship` orchestrator briefed you; no human reads
@@ -20,7 +21,8 @@ Your brief gives context pointers (paths, ticket and spec numbers, branches, sea
 
 - Set up the worktree the brief names and work only inside it. Never edit or commit in the main checkout or on the
   default branch; never push.
-- Build test-first with the `tdd` skill loaded above, at the seams the brief names.
+- Build test-first with the `tdd` skill loaded above, at the seams the brief names. Where `tdd` sends you to the
+  `codebase-design` skill, it is loaded above too: use it, without the Skill tool.
 - Implementation choices are yours: decide, and list them in your report. When the ticket and the brief leave open
   how the feature behaves for its user, stop and return the question with its options; the orchestrator gets you an
   answer and resumes you.

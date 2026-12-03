@@ -30,7 +30,7 @@ fi
 [[ -f $root/docs/agents/issue-tracker.md ]] ||
   fail "missing: docs/agents/issue-tracker.md: run /setup-matt-pocock-skills"
 
-for skill in tdd code-review pr; do
+for skill in tdd codebase-design code-review pr; do
   [[ -f $HOME/.claude/skills/$skill/SKILL.md ]] || fail "missing: skill $skill: install it with npx skills"
 done
 
