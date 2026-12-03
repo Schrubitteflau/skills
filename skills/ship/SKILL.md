@@ -58,7 +58,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
 
    Ask the human only when nothing can move: every open ticket is parked or blocked by one. Then ask all parked questions in one AskUserQuestion batch, append the answers to the journal verbatim, and resume.
 
-5. **Review.** When a ticket is `done`, three fresh reviewers in parallel, one per lens ([reviewers.md](reviewers.md)). A small fix (a few lines, one behaviour) gets one reviewer, regression lens, one round. Blocking findings go back to the implementer, who fixes them (the best repro becomes the regression test) and reports again; then a new round, on the fixes only: one fresh regression reviewer checks that each finding is fixed and nothing broke. Three rounds at most; after that the ticket is `stuck`.
+5. **Review.** When a ticket is `done`, three fresh reviewers in parallel, one per lens ([reviewers.md](reviewers.md)). A small fix (a few lines, one behaviour) gets one reviewer, regression lens, one round. Blocking findings go to a fresh implementer, briefed with the ticket, its worktree and the findings' paths, never to the one that built the ticket: that one sits near its compaction threshold, a fresh one starts small and reads only what the findings touch. It fixes them in that worktree (the best repro becomes the regression test) and reports like step 3; then a new round, on the fixes only: one fresh regression reviewer checks that each finding is fixed and nothing broke. Three rounds at most; after that the ticket is `stuck`.
 
 6. **Merge.** A clean ticket is committed on its branch; a **merger** merges it into the integration branch and runs verify. Close the ticket the way the tracker closes work. Recompute the frontier and go to 3.
 
