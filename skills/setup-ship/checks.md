@@ -10,7 +10,7 @@ A **finding** is one thing that fails (a line of the delivery rules, a group of 
 
 ## Shape
 
-Every section and bullet of [delivery-template.md](delivery-template.md) is there, judged by meaning, not wording; one with nothing to say stays and says so. Nothing survives from an older template: a journal or ledger path, a branch naming scheme other than `ship/<n>`, a place for specs. A bullet the project added for itself (where its worktrees live, how gentle its builds are) passes.
+Every section and bullet of [delivery-template.md](delivery-template.md) is there, judged by meaning, not wording; one with nothing to say stays and says so. Nothing survives from an older template: a journal or ledger path, a branch naming scheme other than `ship/<n>`, a place for specs, a full verify required on every ticket, a browser or screenshot check that is not the manual check's headless look or the on-demand layout check (a "Real browser" line folds into the manual check). A bullet the project added for itself (where its worktrees live, how gentle its builds are) passes.
 
 ## Standing
 
