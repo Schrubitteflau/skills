@@ -37,7 +37,7 @@ done
 # Each role runs as its own subagent type (SKILL.md); Claude Code finds them by their name field.
 for agent in ship-implementer ship-arbiter ship-reviewer ship-merger ship-branch-reviewer ship-checker ship-pr-opener; do
   grep -Rqsx --include='*.md' "name: $agent" "$HOME/.claude/agents" "$root/.claude/agents" ||
-    fail "missing: subagent $agent: define it in ~/.claude/agents (see the skills README)"
+    fail "missing: subagent $agent: link it from the ship skill's agents/ into ~/.claude/agents (see the skills README)"
 done
 
 gh auth status >/dev/null 2>&1 || fail "tool: gh is not authenticated: run gh auth login"

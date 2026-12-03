@@ -132,7 +132,7 @@ Skill file: `SKILL.md`.
 
 - **A spec published as an issue**, and its tickets as sub-issues (`/to-spec`, `/to-tickets`).
 - **`docs/agents/delivery.md`**: the project's delivery rules (verify command, sandbox, off-limits data and services, commit style). `/setup-ship` writes it and keeps it up to date. This file names no spec, ticket or branch: it holds for every delivery and is not rewritten from one spec to the next.
-- **The `ship-*` subagents**, defined in `~/.claude/agents/` (or the project's `.claude/agents/`), one per role. Their names and the skills they preload (`tdd`, `code-review`, `pr`) are fixed; their tools are yours to set. The preflight stops a delivery when one is missing.
+- **The `ship-*` subagents**, one per role, linked into `~/.claude/agents/` (see [Installation](#installation)). The preflight stops a delivery when one is missing.
 - **Matt Pocock's skills, all of them, at the version listed under [Compatibility](#compatibility)**, and `/setup-matt-pocock-skills` run once in the repo.
 
 ## Where things live
@@ -184,6 +184,15 @@ npx skills add Schrubitteflau/skills -g
 # A single skill
 npx skills add Schrubitteflau/skills -g --skill ship
 ```
+
+`ship` also needs its subagents, which `npx skills` does not install: link each file of the installed `ship/agents/` into `~/.claude/agents/`, so that every `npx skills update` updates them with the skill.
+
+```bash
+mkdir -p ~/.claude/agents
+ln -sf ~/.agents/skills/ship/agents/ship-*.md ~/.claude/agents/
+```
+
+A file of your own with the same `name` in a project's `.claude/agents/` takes precedence, to change a role's tools for that project.
 
 Update:
 
