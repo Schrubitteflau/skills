@@ -83,7 +83,11 @@ The orchestrator writes no code and reads no diff: it hands out work and routes 
 | Arbiter | Answers questions the way the human already did. It escalates a question only if it can be asked without mentioning code, if the answer would be noticeable, and if nothing already said settles it. |
 | Reviewers | Three per ticket, one per lens: regression, edge cases, spec compliance. A defect blocks only once reproduced. Three rounds at most. |
 | Merger | Merges the clean ticket into the integration branch and reruns verification. |
+| Whole-branch reviewer | Runs `/code-review` on the integration branch once every ticket is merged. |
 | Checker | Tries whatever changed the way the user meets it, through the delivery rules' manual check. |
+| PR opener | Opens the pull request, with `/pr`, when the delivery rules end with one. |
+
+Each role runs as its own Claude Code [subagent](https://code.claude.com/docs/en/sub-agents) type, `ship-<role>` (the table in `SKILL.md` names them), with only the tools that role uses and no MCP tool. A delivery starts dozens of subagents, and a general-purpose one carries Claude Code's full system prompt and every tool definition of the session that starts it, MCP servers and desktop-app tools included. Measured on the Claude desktop app (2026-12-03): each general-purpose subagent of one 45-subagent delivery started at about 38k tokens; the `ship-*` types start at 9k (arbiter) to 15k (implementer, `tdd` preloaded).
 
 Nothing is ever committed on the main branch. At the end, a single message: the questions still open, what you need to check with your own eyes, what was decided without you, what is unresolved.
 
@@ -128,6 +132,7 @@ Skill file: `SKILL.md`.
 
 - **A spec published as an issue**, and its tickets as sub-issues (`/to-spec`, `/to-tickets`).
 - **`docs/agents/delivery.md`**: the project's delivery rules (verify command, sandbox, off-limits data and services, commit style). `/setup-ship` writes it and keeps it up to date. This file names no spec, ticket or branch: it holds for every delivery and is not rewritten from one spec to the next.
+- **The `ship-*` subagents**, defined in `~/.claude/agents/` (or the project's `.claude/agents/`), one per role. Their names and the skills they preload (`tdd`, `code-review`, `pr`) are fixed; their tools are yours to set. The preflight stops a delivery when one is missing.
 - **Matt Pocock's skills, all of them, at the version listed under [Compatibility](#compatibility)**, and `/setup-matt-pocock-skills` run once in the repo.
 
 ## Where things live
