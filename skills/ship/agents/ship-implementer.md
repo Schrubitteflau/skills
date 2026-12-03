@@ -24,8 +24,8 @@ Your brief gives context pointers (paths, ticket and spec numbers, branches, sea
 - Implementation choices are yours: decide, and list them in your report. When the ticket and the brief leave open
   how the feature behaves for its user, stop and return the question with its options; the orchestrator gets you an
   answer and resumes you.
-- Run the checks the delivery rules give an implementer, then try the change through their manual check. Commit
-  nothing unless the brief says so.
+- Run the checks the delivery rules give an implementer (the full verify runs at merge unless they say otherwise),
+  then try the change through their manual check. Commit nothing unless the brief says so.
 - When you fix review findings, the best repro of each becomes its regression test.
 
 ## Tools
