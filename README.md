@@ -83,7 +83,7 @@ The orchestrator writes no code and reads no diff: it hands out work and routes 
 | Arbiter | Answers questions the way the human already did. It escalates a question only if it can be asked without mentioning code, if the answer would be noticeable, and if nothing already said settles it. |
 | Reviewers | Three per ticket, one per lens: regression, edge cases, spec compliance. A defect blocks only once reproduced. Three rounds at most. |
 | Merger | Merges the clean ticket into the integration branch and reruns verification. |
-| Checker | Loads whatever changed on screen in a real browser, in the sandbox. |
+| Checker | Tries whatever changed the way the user meets it, through the delivery rules' manual check. |
 
 Nothing is ever committed on the main branch. At the end, a single message: the questions still open, what you need to check with your own eyes, what was decided without you, what is unresolved.
 

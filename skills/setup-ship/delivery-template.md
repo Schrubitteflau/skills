@@ -4,9 +4,12 @@ Read by `/ship` and its subagents.
 
 ## Checks
 
-- Verify: `<command>`, on every ticket and on the integration branch.
-- Manual check: `<sandbox command>`; <how to stop it, what it isolates>.
-- Real browser: <how an agent loads a page headless and reads its console errors>.
+- Verify: `<command>`, run at each merge on the integration branch. While building: `<command>` for the tests a
+  change touches.
+- Manual check: how an agent tries a change the way its user meets it, in a sandbox: `<sandbox command>`; <how to stop
+  it, what it isolates>; <what to look at: a page loaded in headless Playwright with its console errors and the
+  expected text, a command run on a fixture, ...>. Headless and quick, read as text.
+- Layout check, only when the human asks or a ticket is about layout: <widths, themes, devices to look at>.
 
 ## Off-limits
 

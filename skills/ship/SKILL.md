@@ -31,7 +31,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
    - build with the `tdd` skill, at the seams the spec names;
    - implementation choices are yours: decide, and list them;
    - when the spec and journal don't settle how the feature behaves, stop and return the question with its options;
-   - run the checks the delivery rules give an implementer (the full verify runs at merge unless they say otherwise); a ticket that changes a page is also loaded in a real browser in the sandbox; commit nothing yet;
+   - run the checks the delivery rules give an implementer (the full verify runs at merge unless they say otherwise), then try the change through their **manual check**; commit nothing yet;
    - report: `done | question`, behaviour changes a user could notice, decisions taken.
 
 4. **Arbitrate.** Each question goes to a fresh arbiter, verbatim, with the docs' paths.
@@ -48,7 +48,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
 
 8. **Report.** One message, in the human's language:
    - **Questions for you**: parked questions still open, with the arbiter's recommendation. A question still open at the end (a reviewer's, a ticket's) goes to an arbiter first, like any other; only `ESCALATE` reaches the human.
-   - **To check in the app**: only what needs the human's eyes or real files (look and feel, real devices, real data). Every other visible behaviour change, a **checker** subagent has already driven in a real browser in the sandbox; list what it saw. Then the reviewers' `visual` findings, one line each, for the human to fix or accept.
+   - **To check in the app**: only what needs the human's eyes or real files (look and feel, real devices, real data). Every other behaviour change a user could notice, a **checker** subagent has already tried through the delivery rules' manual check; list what it saw. Then the reviewers' `visual` findings, one line each, for the human to fix or accept.
    - **Decided without you**: every `DECIDED` verdict marked `visible`, one line each.
    - **Not resolved**: stuck tickets and their findings.
    - **Branch**: name, commits, what happens next per the delivery rules.
