@@ -49,7 +49,7 @@ flowchart TD
     RV --> RP["Report: check in the app, decided without you, unresolved"]
 ```
 
-`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/tdd` and `/code-review` are Matt Pocock's skills; `/end-grilling` and `/ship` are this repo's. `/setup-ship` is not part of the flow: it prepares the repo, once. No agent moves you along the flow: you run each step, and `/ask-ship` tells you where you stand when you lose track.
+`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/tdd` and `/code-review` are Matt Pocock's skills; `/end-grilling` and `/ship` are this repo's. `/setup-ship` is not part of the flow: it prepares the repo, when `/ship` asks for it. No agent moves you along the flow: you run each step, and `/ask-ship` tells you where you stand when you lose track.
 
 ## How they work
 
@@ -87,11 +87,11 @@ The orchestrator writes no code and reads no diff: it hands out work and routes 
 
 Nothing is ever committed on the main branch. At the end, a single message: the questions still open, what you need to check with your own eyes, what was decided without you, what is unresolved.
 
-Skill files: `SKILL.md` (the orchestrator), `arbiter.md`, `reviewers.md`.
+Skill files: `SKILL.md` (the orchestrator), `arbiter.md`, `reviewers.md`, `preflight.sh`.
 
 ### `setup-ship`
 
-Run it once per repo before the first `/ship`, then after a skills update or a change in the project's tooling. It follows the approach of `/setup-matt-pocock-skills`: explore, check, show, confirm, write.
+Run it when `/ship` or `/ask-ship` sends you there, or after a change in the project's tooling. `/ship` starts with a **preflight** (`ship/preflight.sh`): a script that checks the repo before the orchestrator reads anything, and stops a new delivery whose `delivery.md` carries an older **rules version** than `setup-ship/rules-version`. Bump that number when a change alters what `delivery.md` must hold or how it is checked: each repo then goes through `/setup-ship` on its next delivery, not all at once. It follows the approach of `/setup-matt-pocock-skills`: explore, check, show, confirm, write.
 
 | Check | What it catches |
 | --- | --- |
@@ -103,9 +103,9 @@ Run it once per repo before the first `/ship`, then after a skills update or a c
 
 It first checks that your local copy is up to date with the remote, so it doesn't fix a file already fixed elsewhere. It checks that a command exists without running it: a full verification can take several minutes. It shows its findings and fixes, writes only after you agree, and commits nothing.
 
-It is the one that writes `docs/agents/delivery.md` in a new repo, from `delivery-template.md`. If that file is missing, `/ship` stops and sends you here.
+It is the one that writes `docs/agents/delivery.md` in a new repo, from `delivery-template.md`, and stamps its first line with the rules version it was checked against.
 
-Skill files: `SKILL.md` (the four steps), `checks.md` (the checks), `delivery-template.md` (the template).
+Skill files: `SKILL.md` (the four steps), `checks.md` (the checks), `delivery-template.md` (the template), `rules-version` (the rules version).
 
 ### `ask-ship`
 

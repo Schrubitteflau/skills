@@ -10,7 +10,7 @@ The **flow**, one row per step. A step is done when its **artifact** exists; the
 
 | Step | Skill | Artifact |
 | --- | --- | --- |
-| 0 | `/setup-matt-pocock-skills`, then `/setup-ship`; once per repo | `docs/agents/issue-tracker.md`, `docs/agents/delivery.md` |
+| 0 | `/setup-matt-pocock-skills`, then `/setup-ship` | `PREFLIGHT OK` from `~/.claude/skills/ship/preflight.sh`, run in the repo: it checks both files and that the delivery rules match the current rules version |
 | 1 | `/grill-with-docs` | every decision the feature needs, taken by the human |
 | 2 | `/to-spec` | the spec, issue `<n>` |
 | 3 | `/end-grilling`, in the grilling's session | the decision journal of `<n>` |

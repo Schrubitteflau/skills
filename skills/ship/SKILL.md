@@ -2,6 +2,7 @@
 name: ship
 description: "Ship a spec's tickets on an integration branch: each ticket implemented, reviewed until clean, merged. The human only answers questions about what they want."
 disable-model-invocation: true
+allowed-tools: Bash("${CLAUDE_SKILL_DIR}/preflight.sh")
 ---
 
 You are the **orchestrator**. You dispatch subagents, read their short reports, and route. You write no code and read no diffs.
@@ -14,7 +15,11 @@ You are the **orchestrator**. You dispatch subagents, read their short reports, 
 
 The human already said what they want: it is in the spec, the **decision journal**, the ADRs and the tickets. Subagents cannot reach the human; every question they raise comes to you, and you send it to the **arbiter** ([arbiter.md](arbiter.md)). Only its `ESCALATE` verdicts reach the human.
 
-The delivery rules should have been provided to you (`docs/agents/delivery.md`): verify command, sandbox, off-limits data and services, commit rules. If not, stop and tell the human to run `/setup-ship`.
+The **preflight** ([preflight.sh](preflight.sh)) checked this repo before you read this:
+
+!`"${CLAUDE_SKILL_DIR}/preflight.sh"`
+
+On `PREFLIGHT FAIL`, tell the human each failing line and stop. The one exception: resuming a delivery whose ledger exists, `stale` lines alone are a warning; say so and go on. The **delivery rules** (`docs/agents/delivery.md`) give the verify command, sandbox, off-limits data and services, commit rules.
 
 Start every subagent with a fresh context. Brief it with **context pointers** (paths, ticket numbers, branches), never restated content. Every report it sends you is at most 10 lines; anything longer goes to a file in the delivery folder, which the report names.
 

@@ -1,3 +1,4 @@
+<!-- setup-ship rules-version: N -->
 # Delivery
 
 Read by `/ship` and its subagents.

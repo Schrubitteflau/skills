@@ -16,7 +16,7 @@ disable-model-invocation: true
 
 3. **Present.** One message, in the human's language: each check's verdict; the findings, each led by its fix so they accept it in a word; when scaffolding, the draft; then your questions, each with your best guess, for what no file tells you: usually the off-limits data, the paid services, the real usage. They may edit anything. Done when every finding and every question has their answer.
 
-4. **Write** what they confirmed, in the file's language: the fixes or the draft in `docs/agents/delivery.md`; and, when **Pointer** failed, this entry inside `## Agent skills` of `CLAUDE.md`, else `AGENTS.md` (neither: ask which to create), updated in place:
+4. **Write** what they confirmed, in the file's language: the fixes or the draft in `docs/agents/delivery.md`, whose first line is the **rules version** stamp `<!-- setup-ship rules-version: N -->`, `N` read from [rules-version](rules-version) once every check passes or fails only on what they declined; and, when **Pointer** failed, this entry inside `## Agent skills` of `CLAUDE.md`, else `AGENTS.md` (neither: ask which to create), updated in place:
 
    ```markdown
    ### Delivery
