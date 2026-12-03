@@ -28,9 +28,10 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
 
 3. **Implement.** One background **implementer** per frontier ticket, each in its own worktree. Brief:
    - base the worktree on the integration branch tip;
-   - build with the `tdd` skill, at the seams the spec names;
+   - its sources are the ticket and this brief, where you name the seams the spec gives for this ticket;
+   - build with the `tdd` skill, at those seams;
    - implementation choices are yours: decide, and list them;
-   - when the spec and journal don't settle how the feature behaves, stop and return the question with its options;
+   - when the ticket and brief don't settle how the feature behaves, stop and return the question with its options;
    - run the checks the delivery rules give an implementer (the full verify runs at merge unless they say otherwise), then try the change through their **manual check**; commit nothing yet;
    - report: `done | question`, behaviour changes a user could notice, decisions taken.
 
