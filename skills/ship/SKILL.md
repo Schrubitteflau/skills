@@ -40,7 +40,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
    - run the checks the delivery rules give an implementer (the full verify runs at merge unless they say otherwise), then try the change through their **manual check**; commit nothing yet;
    - report: `done | question`, behaviour changes a user could notice, decisions taken.
 
-4. **Arbitrate.** Each question goes to a fresh arbiter, verbatim, with the docs' paths.
+4. **Arbitrate.** One fresh arbiter per **batch**, each question verbatim, with the docs' paths. A batch is what one stop produced: an implementer's questions when it stops; a review round's questions once all its reviewers are in, since the round's fixes leave together anyway. Each question gets its own verdict.
    - `ANSWERED` or `DECIDED`: log it, send it to the asking agent (SendMessage); it resumes.
    - `ESCALATE`: **park** the ticket; the rest of the frontier keeps running.
 
