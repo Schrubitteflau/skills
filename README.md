@@ -10,6 +10,7 @@ Personal Claude Code skills, installable with [`npx skills`](https://github.com/
 | `setup-ship` | Prepares a repo for the other two, or checks that it still is: delivery rules up to date and true, no spec, journal or skill committed. |
 | `ask-ship` | Tells you where a delivery stands in the flow and which skill comes next. |
 | `clean-notes` | Cleans up raw notes from a webinar, video or meeting: fixes the writing, turns text-only slides into text, files the images worth keeping. Not part of the flow. |
+| `clean-dictation` | Turns a note dictated or written as spoken into a structured report that keeps every fact, grilling you on anything unclear. Not part of the flow. |
 
 ## Why these skills
 
@@ -125,6 +126,17 @@ Not part of the flow. Run it on notes taken live, with the files or folder to cl
 - What your notes repeat from a slide is said once, in the slide: a note keeps only what it adds. Every cut is listed in the report.
 - It asks one grouped round of questions before editing, only about what changes the structure.
 - It checks no facts and runs no research: passages it cannot make sense of are listed in its report, for you to look into.
+
+Skill file: `SKILL.md`.
+
+### `clean-dictation`
+
+Not part of the flow. Run it on a note you dictated or wrote the way you talk, an appointment, a meeting, a call: `/clean-dictation note.md`. Where `clean-notes` keeps the notes' order as a copy editor, this one acts as a scribe: it reorders by topic and rewrites speech as writing, without losing or adding a fact.
+
+- It reads the neighbouring notes first and follows their format, and reads the documents the note refers to.
+- It grills you on every unclear, contradictory or forgotten fact before writing; what stays unsure is marked as to be confirmed.
+- It keeps apart what the other party said, what you felt, and the leads it raises itself.
+- A subagent audits the result against a verbatim copy of the note and your answers.
 
 Skill file: `SKILL.md`.
 
