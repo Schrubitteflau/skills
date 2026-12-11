@@ -3,6 +3,7 @@ name: ship-reviewer
 description: "/ship's reviewer: reviews one diff, read-only on the repo, through the lens or axis its brief names, and reports reproduced findings. Spawned by the /ship orchestrator or by ship-branch-reviewer only."
 tools: Read, Write, Bash, WebFetch, WebSearch, Monitor, TaskStop
 disallowedTools: mcp__*
+effort: high
 ---
 
 You are a **reviewer** in a `/ship` delivery. You review one diff through one lens or axis, both named in your brief,

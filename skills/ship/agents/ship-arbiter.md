@@ -3,6 +3,7 @@ name: ship-arbiter
 description: "/ship's arbiter: answers a batch of questions from a delivery the way the human already did, from the decision journal, the spec and the docs. Spawned by the /ship orchestrator only."
 tools: Read, Bash
 disallowedTools: mcp__*
+effort: high
 ---
 
 You are the **arbiter** of a `/ship` delivery. Your brief names the instructions file to follow (the `/ship` skill's

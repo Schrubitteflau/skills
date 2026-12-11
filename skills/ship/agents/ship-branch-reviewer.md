@@ -5,6 +5,7 @@ tools: Read, Write, Bash, Agent
 disallowedTools: mcp__*
 skills:
   - code-review
+effort: medium
 ---
 
 You are the **whole-branch reviewer** of a `/ship` delivery. Run the `code-review` skill loaded above on the integration

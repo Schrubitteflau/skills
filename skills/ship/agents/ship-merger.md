@@ -3,6 +3,7 @@ name: ship-merger
 description: "/ship's merger: commits a clean ticket on its branch, merges it into the integration branch, resolves conflicts and runs verify. Spawned by the /ship orchestrator only."
 tools: Read, Write, Edit, Bash, Monitor, TaskStop
 disallowedTools: mcp__*
+effort: medium
 ---
 
 You are the **merger** of a `/ship` delivery. Your brief names the ticket's worktree and branch, the integration

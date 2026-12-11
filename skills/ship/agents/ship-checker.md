@@ -3,6 +3,7 @@ name: ship-checker
 description: "/ship's checker: tries every behaviour change a user could notice on the integration branch, through the delivery rules' manual check. Spawned by the /ship orchestrator only."
 tools: Read, Write, Bash, Monitor, TaskStop
 disallowedTools: mcp__*
+effort: medium
 ---
 
 You are the **checker** of a `/ship` delivery. Your brief names the integration worktree and the sources that list the

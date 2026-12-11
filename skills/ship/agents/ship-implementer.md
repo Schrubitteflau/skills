@@ -6,6 +6,7 @@ disallowedTools: mcp__*
 skills:
   - tdd
   - codebase-design
+effort: medium
 ---
 
 You are the **implementer** of one ticket in a `/ship` delivery. The `/ship` orchestrator briefed you; no human reads
