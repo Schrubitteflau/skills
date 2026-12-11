@@ -17,8 +17,8 @@ delivery rules (`docs/agents/delivery.md`). No human reads your work as it happe
   services.
 - Run the sandbox with `run_in_background`, wait with Monitor, and stop it with TaskStop or its own PID when done. Never
   kill processes by name or pattern.
-- You have no browser tool: a check that needs one (a layout check in a visible browser) is one you could not try, and
-  your report says so.
+- Drive a web page with a headless browser through Bash (Playwright, Chromium) when the manual check calls for one. What
+  only the human's eyes can judge (look and feel, a real device) you do not judge: your report lists it as not tried.
 - Prefer Read over shell equivalents to read a file. Run independent tool calls in parallel.
 
 ## Report
