@@ -31,7 +31,6 @@ Each role runs as its own subagent type, which carries only the tools the role n
 | Merger | `ship-merger` |
 | Whole-branch review | `ship-branch-reviewer` |
 | Checker | `ship-checker` |
-| PR opener | `ship-pr-opener` |
 
 Start every subagent with a fresh context. Brief it with **context pointers** (paths, ticket numbers, branches), never restated content. Every report it sends you is at most 10 lines; anything longer goes to a file in the delivery folder, which the report names.
 
@@ -67,7 +66,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
    - **To check in the app**: only what needs the human's eyes or real files (look and feel, real devices, real data). Every other behaviour change a user could notice, a **checker** subagent has already tried through the delivery rules' manual check; list what it saw. Then the reviewers' `visual` findings, one line each, for the human to fix or accept.
    - **Decided without you**: every `DECIDED` verdict marked `visible`, one line each.
    - **Not resolved**: stuck tickets and their findings.
-   - **Branch**: name, commits, what happens next per the delivery rules. When they open a pull request, a **PR opener** opens it.
+   - **Branch**: name, commits, what happens next per the delivery rules. When they open a pull request, open it yourself: the body with the `pr` skill, then `gh pr create` against the default branch.
 
    Then remove your worktrees.
 

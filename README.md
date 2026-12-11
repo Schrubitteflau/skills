@@ -86,7 +86,6 @@ The orchestrator writes no code and reads no diff: it hands out work and routes 
 | Merger | Merges the clean ticket into the integration branch and reruns verification. |
 | Whole-branch reviewer | Runs `/code-review` on the integration branch once every ticket is merged. |
 | Checker | Tries whatever changed the way the user meets it, through the delivery rules' manual check. |
-| PR opener | Opens the pull request, with `/pr`, when the delivery rules end with one. |
 
 Each role runs as its own Claude Code [subagent](https://code.claude.com/docs/en/sub-agents) type, `ship-<role>` (the table in `SKILL.md` names them), with only the tools that role uses and no MCP tool. A delivery starts dozens of subagents, and a general-purpose one carries Claude Code's full system prompt and every tool definition of the session that starts it, MCP servers and desktop-app tools included. Measured on the Claude desktop app (2026-12-03): each general-purpose subagent of one 45-subagent delivery started at about 38k tokens; the `ship-*` types start at 9k (arbiter) to 15k (implementer, `tdd` preloaded; `codebase-design`, preloaded since, adds about 1.5k).
 

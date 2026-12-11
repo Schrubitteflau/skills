@@ -35,7 +35,7 @@ for skill in tdd codebase-design code-review pr; do
 done
 
 # Each role runs as its own subagent type (SKILL.md); Claude Code finds them by their name field.
-for agent in ship-implementer ship-arbiter ship-reviewer ship-merger ship-branch-reviewer ship-checker ship-pr-opener; do
+for agent in ship-implementer ship-arbiter ship-reviewer ship-merger ship-branch-reviewer ship-checker; do
   grep -Rqsx --include='*.md' "name: $agent" "$HOME/.claude/agents" "$root/.claude/agents" ||
     fail "missing: subagent $agent: link it from the ship skill's agents/ into ~/.claude/agents (see the skills README)"
 done
