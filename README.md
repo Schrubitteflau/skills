@@ -176,12 +176,12 @@ These skills call Matt Pocock's, which evolve too. Rather than tracking which of
 
 | This repo | Matt Pocock's skills |
 | --- | --- |
-| v1.0.0 | [v1.3.2](https://github.com/mattpocock/skills/releases/tag/v1.3.2) |
+| v1.0.0 | v1.3.2 + 27 commits ([`793bb19`](https://github.com/mattpocock/skills/commit/793bb190af8077b579b3d0e1b6dcfc5f41c21f6f)) |
 
 Install his main skills at that version:
 
 ```bash
-npx skills add https://github.com/mattpocock/skills/tree/v1.3.2 -g
+npx skills add https://github.com/mattpocock/skills/tree/793bb190af8077b579b3d0e1b6dcfc5f41c21f6f -g
 ```
 
 When asked which skills to install, select the **Mattpocock Skills** group; the **Other** group is not needed.
