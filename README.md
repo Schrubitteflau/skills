@@ -178,17 +178,17 @@ These skills call Matt Pocock's, which evolve too. Rather than tracking which of
 
 | This repo | Matt Pocock's skills |
 | --- | --- |
-| v1.0.0 | v1.3.2 + 27 commits ([`793bb19`](https://github.com/mattpocock/skills/commit/793bb190af8077b579b3d0e1b6dcfc5f41c21f6f)) |
+| main | v1.3.2 + 56 commits ([`7dd7987`](https://github.com/mattpocock/skills/commit/7dd7987c1ed67ba8703b93955830fc755546ec21)) |
 
 Install his main skills at that version:
 
 ```bash
-npx skills add https://github.com/mattpocock/skills/tree/793bb190af8077b579b3d0e1b6dcfc5f41c21f6f -g
+npx skills add https://github.com/mattpocock/skills/tree/7dd7987c1ed67ba8703b93955830fc755546ec21 -g
 ```
 
 When asked which skills to install, select the **Mattpocock Skills** group; the **Other** group is not needed.
 
-A newer version of his will probably work, but it is not tested.
+Flusso's spec #2 delivery (2026-12-12) ran on skills identical to `7dd7987` for every skill the flow calls; from `793bb19`, those changed only in wording, plus a mock-drift check in `tdd`. A newer version of his will probably work, but it is not tested.
 
 ## Installation
 
