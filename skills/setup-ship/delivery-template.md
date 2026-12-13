@@ -5,8 +5,10 @@ Read by `/ship` and its subagents.
 
 ## Checks
 
-- Verify: `<command>`, run at each merge on the integration branch. While building: `<command>` for the tests a
-  change touches.
+- Verify: `<command>`, the full suite, run by the merger at each merge on the integration branch, never by
+  implementers or reviewers.
+- Targeted tests: `<command> <test files>`, what implementers and reviewers run on the test files a change touches or
+  that cover the changed code.
 - Manual check: how an agent tries a change the way its user meets it, in a sandbox: `<sandbox command>`; <how to stop
   it, what it isolates>; <what to look at: a page loaded in headless Playwright with its console errors and the
   expected text, a command run on a fixture, ...>. Headless and quick, read as text.
