@@ -19,7 +19,21 @@ The **preflight** ([preflight.sh](preflight.sh)) checked this repo before you re
 
 !`"${CLAUDE_SKILL_DIR}/preflight.sh"`
 
-On `PREFLIGHT FAIL`, tell the human each failing line and stop. The one exception: resuming a delivery whose ledger exists, `stale` lines alone are a warning; say so and go on. The **delivery rules** (`docs/agents/delivery.md`) give the verify command, sandbox, off-limits data and services, commit rules.
+On `PREFLIGHT FAIL`, tell the human each failing line and stop. The one exception: resuming a delivery whose ledger exists, `stale` lines alone are a warning; say so and go on. The **delivery rules** (`docs/agents/delivery.md`) give the targeted test and verify commands, sandbox, off-limits data and services, commit rules.
+
+## Checks
+
+Every check has one owner. Agents run side by side on the human's machine, so the full suite runs once per merge, never per agent:
+
+| Role | Runs |
+| --- | --- |
+| Implementer, fixer | the **targeted tests**: the test files the change touches or that cover the changed code |
+| Reviewer | the targeted tests; the red check runs only the diff's test files |
+| Merger | **verify**, on the integration branch after the merge; one merger at a time |
+
+A brief asks for verify only in a merger's brief. "Nothing broke" means the targeted tests pass; verify at merge guards the rest.
+
+An **intermittent failure** is a test outside the diff that fails, then passes when run alone. It belongs to no ticket: nobody fixes or reproduces it during the delivery. Whoever meets it names it in their report; you open one issue for it in the tracker and list it under **Not resolved**. A diff's own test that fails intermittently is that ticket's defect.
 
 Each role runs as its own subagent type, which carries only the tools the role needs: pass it as `subagent_type` every time you spawn one.
 
@@ -38,7 +52,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
 
 ## Steps
 
-1. **Map.** Read the spec, its journal and its tickets. The **frontier** is every open ticket with no open blocker. Keep the ledger: each ticket's status, each in-flight agent's id and what it waits for, each arbiter verdict, each parked question. After a compaction, trust the ledger, git and the tracker over your summary. After a crash, start fresh agents from the ledger and the worktrees, one at a time, rather than resuming the old ones.
+1. **Map.** Read the spec, its journal and its tickets. The **frontier** is every open ticket with no open blocker. Keep the ledger: each ticket's status, each in-flight agent's id and what it waits for, each arbiter verdict, each parked question. After a compaction, trust the ledger, git and the tracker over your summary. After a crash or a usage-limit stop, start fresh agents from the ledger and the worktrees, one at a time, rather than resuming the old ones.
 
 2. **Branch.** The integration branch starts at the default branch's tip; if it already holds unmerged commits, resume it instead. Nothing is ever committed on the default branch.
 
@@ -47,7 +61,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
    - the ticket, and the seams the spec gives for this ticket;
    - report: `done | question`, behaviour changes a user could notice, decisions taken.
 
-   How an implementer works (test-first, decides implementation choices, stops on a behaviour question, runs the delivery rules' checks and manual check, commits nothing) is in its subagent type; the brief does not repeat it.
+   How an implementer works (test-first, decides implementation choices, stops on a behaviour question, runs the targeted tests and the manual check, commits nothing) is in its subagent type; the brief does not repeat it.
 
 4. **Arbitrate.** One fresh arbiter per **batch**, each question verbatim, with the docs' paths. A batch is what one stop produced: an implementer's questions when it stops; a review round's questions once all its reviewers are in, since the round's fixes leave together anyway. Each question gets its own verdict.
    - `ANSWERED` or `DECIDED`: log it, send it to the asking agent (SendMessage); it resumes.
@@ -65,7 +79,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
    - **Questions for you**: parked questions still open, with the arbiter's recommendation. A question still open at the end (a reviewer's, a ticket's) goes to an arbiter first, like any other; only `ESCALATE` reaches the human.
    - **To check in the app**: only what needs the human's eyes or real files (look and feel, real devices, real data). Every other behaviour change a user could notice, a **checker** subagent has already tried through the delivery rules' manual check; list what it saw. Then the reviewers' `visual` findings, one line each, for the human to fix or accept.
    - **Decided without you**: every `DECIDED` verdict marked `visible`, one line each.
-   - **Not resolved**: stuck tickets and their findings.
+   - **Not resolved**: stuck tickets and their findings; the issues opened for intermittent failures.
    - **Branch**: name, commits, what happens next per the delivery rules. When they open a pull request, open it yourself: the body with the `pr` skill, then `gh pr create` against the default branch.
 
    Then remove your worktrees.

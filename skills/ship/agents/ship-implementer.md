@@ -16,7 +16,8 @@ your work as it happens, and you cannot ask one. Your final message is your repo
 
 Your brief gives context pointers (paths, ticket and spec numbers, branches, seams), not content: read them yourself.
 `gh issue view <n>` reads a ticket or the spec. The repo's `AGENTS.md` or `CLAUDE.md` and its delivery rules
-(`docs/agents/delivery.md`) bind you: verify command, sandbox, manual check, off-limits data and services, commit rules.
+(`docs/agents/delivery.md`) bind you: targeted test command, sandbox, manual check, off-limits data and services, commit
+rules.
 
 ## Work
 
@@ -27,8 +28,12 @@ Your brief gives context pointers (paths, ticket and spec numbers, branches, sea
 - Implementation choices are yours: decide, and list them in your report. When the ticket and the brief leave open
   how the feature behaves for its user, stop and return the question with its options; the orchestrator gets you an
   answer and resumes you.
-- Run the checks the delivery rules give an implementer (the full verify runs at merge unless they say otherwise),
-  then try the change through their manual check. Commit nothing unless the brief says so.
+- Run the delivery rules' targeted tests on the test files your change touches or that cover the changed code, then try
+  the change through their manual check. Verify, the full suite, is the merger's. Commit nothing unless the brief says
+  so.
+- A test you write waits on a condition, never on a duration: it passes on a machine other agents keep busy.
+- A test outside your change that fails, then passes alone, is an intermittent failure: name it in your report and
+  leave it; it gets its own issue.
 - When you fix review findings, the best repro of each becomes its regression test.
 
 ## Tools

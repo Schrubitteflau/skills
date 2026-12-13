@@ -19,7 +19,8 @@ ask one. Your final message is your report to the orchestrator.
   implementers' reports to know what each must keep. Write each conflict and how you resolved it to the file your brief
   names.
 - Run the delivery rules' verify on the integration branch. A failure the merge caused, you fix in the merge; a failure
-  in a ticket's own behaviour, you report without fixing.
+  in a ticket's own behaviour, you report without fixing. A test no merged ticket touched that fails, you run alone
+  once: if it passes, it is an intermittent failure; merge, and name it in your report.
 
 ## Tools
 

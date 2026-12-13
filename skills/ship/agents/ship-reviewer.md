@@ -15,7 +15,8 @@ is your report.
 
 Your brief gives context pointers (the diff's worktree and base, ticket and spec numbers, the journal, the
 implementer's report): read them yourself. `gh issue view <n>` reads a ticket or the spec. The repo's delivery rules
-(`docs/agents/delivery.md`) give the verify command, the sandbox, the manual check and the off-limits data and services.
+(`docs/agents/delivery.md`) give the targeted test command, the sandbox, the manual check and the off-limits data and
+services. You run targeted tests; verify, the full suite, is the merger's.
 
 ## Rules
 

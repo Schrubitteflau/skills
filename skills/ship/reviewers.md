@@ -6,9 +6,11 @@ A finding is worth its **repro**. `blocking` means you made it happen (a failing
 
 ## Lenses
 
-**Regression.** What worked and no longer does? Follow each behaviour change to its callers and existing flows; check data written by the previous version; check the fix's own edge cases.
+**Regression.** What worked and no longer does? Follow each behaviour change to its callers and existing flows, and run their targeted tests; check data written by the previous version; check the fix's own edge cases. Verify, the full suite, is the merger's ([SKILL.md](SKILL.md), Checks).
 
-You also run the **red check**: each test the diff adds or changes must fail on the code before the ticket (the integration tip, in a temporary worktree). A new test that passes there proves nothing: `blocking`, unless the ticket is a pure refactor.
+You also run the **red check**: each test the diff adds or changes must fail on the code before the ticket. Copy only the diff's test files into a temporary worktree at the integration tip and run those files. A new test that passes there proves nothing: `blocking`, unless the ticket is a pure refactor. A test the diff adds waits on a condition, never on a duration (a fixed sleep, a time bound as an assertion): one that does is `blocking`, since it fails on a busy machine.
+
+A test outside the diff that fails, then passes alone, is an **intermittent failure**: name it in your report, as no finding.
 
 **Edge cases.** What happens off the happy path? Start with the delivery rules' project edge cases, then the families the diff touches:
 
