@@ -28,7 +28,7 @@ The target is every ticket inside the fit, in as few tickets as that allows.
 
    On Claude Code: Blind on `fable`, Coverage on `opus`, Delivery on `sonnet`.
 
-   Every lens also lists its **splits** (a ticket over the fit, cut into tickets that each fit and keep the slicing rules) and its **merges** (tickets under the fit that become one that still fits). Each report: English, under 600 words. Done when all three reports are in.
+   Every lens also lists its **splits** (a ticket over the fit, cut into tickets that each fit and keep the slicing rules) and its **merges** (tickets under the fit that become one that still fits). Each report: English, its findings, splits, merges and, for Blind, its breakdown, without restating the inputs. Done when all three reports are in.
 
 3. **Synthesis.** Start from the proposal whose tickets all sit inside the fit, Delivery's estimates winning over the others where they differ. A ticket left over or under the fit names what it buys: a slicing rule that requires it (a wide refactor's batch, a prefactor), or a `ship` need (two tickets editing the same files in parallel, serialized; a spike whose outcome reshapes what follows). `ship` works every open sub-issue of the spec: a step only the human can do becomes the part an agent finishes plus what it names as left for the human, or it leaves this breakdown. Write `breakdown-v2.md`, the final numbered table with each ticket's estimate: the one source the publish reads. Done when every finding is taken or rejected with a reason.
 
