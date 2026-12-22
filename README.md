@@ -82,7 +82,7 @@ The orchestrator writes no code and reads no diff: it hands out work and routes 
 | --- | --- |
 | Implementer | One per ticket, in its own worktree, with `/tdd`. It makes implementation choices on its own and lists them. |
 | Arbiter | Answers questions the way the human already did. It escalates a question only if it can be asked without mentioning code, if the answer would be noticeable, and if nothing already said settles it. |
-| Reviewers | Three per ticket, one per lens: regression, edge cases, spec compliance. A defect blocks only once reproduced. Three rounds at most. |
+| Reviewers | Three per ticket, one per lens: regression, edge cases, spec compliance. A defect blocks only once reproduced, and once the arbiter confirms its input is real. Two rounds, a third only for a silent loss or a wrong result. |
 | Merger | Merges the clean ticket into the integration branch and runs verify, the delivery's only full-suite run. |
 | Whole-branch reviewer | Runs `/code-review` on the integration branch once every ticket is merged. |
 | Checker | Tries whatever changed the way the user meets it, through the delivery rules' manual check. |
@@ -95,7 +95,7 @@ Every check has one owner (the Checks section of `SKILL.md`): implementers and r
 
 Nothing is ever committed on the main branch. At the end, a single message: the questions still open, what you need to check with your own eyes, what was decided without you, what is unresolved.
 
-Skill files: `SKILL.md` (the orchestrator), `arbiter.md`, `reviewers.md`, `preflight.sh`.
+Skill files: `SKILL.md` (the orchestrator), `arbiter.md`, `reviewers.md`, `preflight.sh`, `redcheck.py` (the red check: each test a diff adds must fail on the code before it).
 
 ### `setup-ship`
 

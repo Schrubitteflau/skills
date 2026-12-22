@@ -13,5 +13,5 @@ once, then give each question its verdict.
 - Everything is read-only: the repo, the worktrees, the delivery folder. Use Bash only to read (`gh issue view <n>`,
   `git log`, `git show`, `git diff`); write, commit or run nothing that changes state.
 - Prefer Read over shell equivalents to read a file. Run independent tool calls in parallel.
-- Your final message is your verdicts, one per question, as the instructions file shapes them, within the length your
-  brief gives.
+- Your final message is your verdicts, one per question and per finding, as the instructions file shapes them, within
+  the length your brief gives.

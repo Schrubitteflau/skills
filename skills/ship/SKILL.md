@@ -27,9 +27,11 @@ Every check has one owner. Agents run side by side on the human's machine, so th
 
 | Role | Runs |
 | --- | --- |
-| Implementer, fixer | the **targeted tests**: the test files the change touches or that cover the changed code |
-| Reviewer | the targeted tests; the red check runs only the diff's test files |
+| Implementer, fixer | the **targeted tests**: the test files the change touches or that cover the changed code; then the red check |
+| Reviewer | the targeted tests; the red check |
 | Merger | **verify**, on the integration branch after the merge; one merger at a time |
+
+The **red check** is [redcheck.py](redcheck.py): each test the diff adds must fail on the code before it. The implementer runs it before reporting `done`, so a test that proves nothing never costs a review round; the regression reviewer runs it again.
 
 A brief asks for verify only in a merger's brief. "Nothing broke" means the targeted tests pass; verify at merge guards the rest.
 
@@ -63,13 +65,13 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
 
    How an implementer works (test-first, decides implementation choices, stops on a behaviour question, runs the targeted tests and the manual check, commits nothing) is in its subagent type; the brief does not repeat it.
 
-4. **Arbitrate.** One fresh arbiter per **batch**, each question verbatim, with the docs' paths. A batch is what one stop produced: an implementer's questions when it stops; a review round's questions once all its reviewers are in, since the round's fixes leave together anyway. Each question gets its own verdict.
+4. **Arbitrate.** One fresh arbiter per **batch**, each question verbatim, with the docs' paths. A batch is what one stop produced: an implementer's questions when it stops; a review round's questions and blocking findings once all its reviewers are in, since the round's fixes leave together anyway. Each question and each blocking finding gets its own verdict.
    - `ANSWERED` or `DECIDED`: log it, send it to the asking agent (SendMessage); it resumes.
    - `ESCALATE`: **park** the ticket; the rest of the frontier keeps running.
 
    Ask the human only when nothing can move: every open ticket is parked or blocked by one. Then ask all parked questions in one AskUserQuestion batch, append the answers to the journal verbatim, and resume.
 
-5. **Review.** When a ticket is `done`, three fresh reviewers in parallel, one per lens ([reviewers.md](reviewers.md)). A small fix (a few lines, one behaviour) gets one reviewer, regression lens, one round. Blocking findings go to a fresh implementer, briefed with the ticket, its worktree and the findings' paths, never to the one that built the ticket: that one sits near its compaction threshold, a fresh one starts small and reads only what the findings touch. It fixes them in that worktree and reports like step 3; then a new round, on the fixes only: one fresh regression reviewer checks that each finding is fixed and nothing broke. Three rounds at most; after that the ticket is `stuck`.
+5. **Review.** When a ticket is `done`, three fresh reviewers in parallel, one per lens ([reviewers.md](reviewers.md)). A small fix (a few lines, one behaviour) gets one reviewer, regression lens, one round. Blocking findings go to the arbiter first (step 4), which confirms each one or downgrades it to a **known limit**. Confirmed findings go to a fresh implementer, briefed with the ticket, its worktree, the findings' paths and the verdicts, never to the one that built the ticket: that one sits near its compaction threshold, a fresh one starts small and reads only what the findings touch. It fixes them in that worktree and reports like step 3; then a new round, on the fixes only: one fresh regression reviewer checks that each finding is fixed and nothing broke. From round 2 on, the arbiter confirms only a silent loss or a wrong result on real usage; a fix of one gets a last regression round, round 3, and a blocking finding still open after it makes the ticket `stuck`. Each known limit gets one issue, opened when you note it.
 
 6. **Merge.** A clean ticket is committed on its branch; a **merger** merges it into the integration branch and runs verify. Close the ticket the way the tracker closes work. Recompute the frontier and go to 3.
 
@@ -79,7 +81,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
    - **Questions for you**: parked questions still open, with the arbiter's recommendation. A question still open at the end (a reviewer's, a ticket's) goes to an arbiter first, like any other; only `ESCALATE` reaches the human.
    - **To check in the app**: only what needs the human's eyes or real files (look and feel, real devices, real data). Every other behaviour change a user could notice, a **checker** subagent has already tried through the delivery rules' manual check; list what it saw. Then the reviewers' `visual` findings, one line each, for the human to fix or accept.
    - **Decided without you**: every `DECIDED` verdict marked `visible`, one line each.
-   - **Not resolved**: stuck tickets and their findings; the issues opened for intermittent failures.
+   - **Not resolved**: stuck tickets and their findings; known limits, one line each with its issue; the issues opened for intermittent failures.
    - **Branch**: name, commits, what happens next per the delivery rules. When they open a pull request, open it yourself: the body with the `pr` skill, then `gh pr create` against the default branch.
 
    Then remove your worktrees.

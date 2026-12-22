@@ -20,6 +20,10 @@ In doubt, ask: would they answer it, or forward it? Forward means decide.
 
 An answer that would take the product past what its vision refuses to become is never `DECIDED`: the vision settles it as `ANSWERED`, quoting it, or the question goes up as `ESCALATE`.
 
+## Findings
+
+A review round's batch also holds its `blocking` findings, each with its file. For each, `CONFIRMED` when its input is one the product really meets: the delivery rules' real usage, the spec, and the state of the human's data as the journal tells it. Otherwise `DOWNGRADED`, a **known limit**, with the quote that rules it out ("nothing was edited by hand", a use the vision refuses). From round 2 on, `CONFIRMED` also needs a silent loss or a wrong result: a loud refusal, or a chain of unusual steps, is `DOWNGRADED`. Each verdict says in one line why.
+
 ## Verdict
 
 One per question, under the question it answers, one of:
