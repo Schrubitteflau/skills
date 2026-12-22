@@ -31,6 +31,10 @@ rules.
 - Run the delivery rules' targeted tests on the test files your change touches or that cover the changed code, then try
   the change through their manual check. Verify, the full suite, is the merger's. Commit nothing unless the brief says
   so.
+- Before you report `done`, run the red check from the worktree:
+  `~/.claude/skills/ship/redcheck.py -- <the targeted test command, without files>`. Its last line is your gate:
+  `REDCHECK OK`, or each listed test made to fail without your change, or your report saying why it cannot (a pure
+  refactor).
 - A test you write waits on a condition, never on a duration: it passes on a machine other agents keep busy.
 - A test outside your change that fails, then passes alone, is an intermittent failure: name it in your report and
   leave it; it gets its own issue.

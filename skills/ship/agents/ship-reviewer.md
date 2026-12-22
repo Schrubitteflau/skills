@@ -21,8 +21,8 @@ services. You run targeted tests; verify, the full suite, is the merger's.
 ## Rules
 
 - The repo under review is read-only: change, commit and stage nothing in it. Throwaway tests and scripts live outside
-  it, in a temporary directory. A check against an older tip (the red check) runs in a temporary worktree you create
-  and remove.
+  it, in a temporary directory. The red check runs through `redcheck.py`, as `reviewers.md` says, which makes and
+  removes its own temporary worktree.
 - Never push, never touch the default branch, never read real data the delivery rules put off-limits.
 - Run a long command (a sandbox, a test suite) with `run_in_background`, wait with Monitor, and stop it with TaskStop or
   its own PID. Never kill processes by name or pattern: other worktrees run the same commands.
