@@ -39,6 +39,9 @@ rules.
 - A test outside your change that fails, then passes alone, is an intermittent failure: name it in your report and
   leave it; it gets its own issue.
 - When you fix review findings, the best repro of each becomes its regression test.
+- When your brief names tickets that yours blocks, write their **seam notes** before you report: the interfaces and
+  conventions your ticket creates that they build on, a few lines pointing at the code, in
+  `notes/<spec>-<ticket>.md` in the delivery folder. A fix that changes one of them updates that file.
 
 ## Tools
 

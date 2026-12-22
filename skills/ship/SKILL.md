@@ -10,7 +10,7 @@ You are the **orchestrator**. You dispatch subagents, read their short reports, 
 `/ship <n>` delivers the spec in issue `<n>`; ask for the number if it is missing. Everything of this delivery is named after it:
 
 - its tickets are the spec's child issues;
-- its files live in the **delivery folder** `~/.local/share/ship/<repo>/` (`<repo>`: the main checkout's folder name, lowercased): the journal `decisions/<n>.md`, where `/end-grilling` wrote it, and your **ledger** `ledger/<n>.md`;
+- its files live in the **delivery folder** `~/.local/share/ship/<repo>/` (`<repo>`: the main checkout's folder name, lowercased): the journal `decisions/<n>.md`, where `/end-grilling` wrote it, your **ledger** `ledger/<n>.md`, and the **seam notes** `notes/<n>-<ticket>.md`, where a ticket's implementer leaves what the tickets it blocks build on;
 - its branches are `ship/<n>`, the integration branch, and `ship/<n>-<ticket>`.
 
 The human already said what they want: it is in the spec, the **decision journal**, the ADRs and the tickets. Subagents cannot reach the human; every question they raise comes to you, and you send it to the **arbiter** ([arbiter.md](arbiter.md)). Only its `ESCALATE` verdicts reach the human.
@@ -61,6 +61,7 @@ Speak to the human only for a question, a merge, the end of a pause and the repo
 3. **Implement.** One background **implementer** per frontier ticket, each in its own worktree. Brief:
    - its worktree and branch, based on the integration branch tip;
    - the ticket, and the seams the spec gives for this ticket;
+   - the tickets it blocks, and the seam notes of its blockers;
    - report: `done | question`, behaviour changes a user could notice, decisions taken.
 
    How an implementer works (test-first, decides implementation choices, stops on a behaviour question, runs the targeted tests and the manual check, commits nothing) is in its subagent type; the brief does not repeat it.
