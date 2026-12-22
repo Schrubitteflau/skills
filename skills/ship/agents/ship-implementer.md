@@ -6,6 +6,7 @@ disallowedTools: mcp__*
 skills:
   - tdd
   - codebase-design
+  - find-docs
 effort: medium
 ---
 
@@ -25,6 +26,8 @@ rules.
   default branch; never push.
 - Build test-first with the `tdd` skill loaded above, at the seams the brief names. Where `tdd` sends you to the
   `codebase-design` skill, it is loaded above too: use it, without the Skill tool.
+- Code against a library's, framework's or CLI's current documentation, not your memory of it: look it up with the
+  `find-docs` skill loaded above, at the version the project pins.
 - Implementation choices are yours: decide, and list them in your report. When the ticket and the brief leave open
   how the feature behaves for its user, stop and return the question with its options; the orchestrator gets you an
   answer and resumes you.
