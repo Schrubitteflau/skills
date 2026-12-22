@@ -157,6 +157,7 @@ Skill file: `SKILL.md`.
 | Spec, tickets | The issue tracker | Dated, closed once delivered, out of the agents' context |
 | Decision journal | `~/.local/share/ship/<repo>/decisions/<n>.md`, `<n>` being the spec's issue number | Only `ship` reads it, for one delivery; a single copy, readable from every worktree |
 | `ship` ledger (ticket status, verdicts) | `~/.local/share/ship/<repo>/ledger/<n>.md` | To resume after a compaction or a crash; `/tmp` is emptied at boot |
+| Seam notes | `~/.local/share/ship/<repo>/notes/<n>-<ticket>.md` | Written by the ticket that creates an interface, read by the tickets it blocks; an exploration agent before the first ticket was set aside, its notes would describe code the delivery changes |
 | A delivery's branches | `ship/<n>` and `ship/<n>-<ticket>` | Named after the spec, so nothing to choose |
 | Delivery rules, glossary, ADRs | The repo | They describe the present or explain a lasting choice |
 
